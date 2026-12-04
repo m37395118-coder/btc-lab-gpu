@@ -1,0 +1,8 @@
+p='gpu/keyhunt.py'; s=open(p,encoding='utf-8').read()
+s=s.replace('DUMP_URL = "http://addresses.loyce.club/blockchair_bitcoin_addresses_and_balance_LATEST.tsv.gz"', 'DUMP_URL = "https://github.com/Pymmdrza/Rich-Address-Wallet/releases/download/Bitcoin/Latest_Bitcoin_Addresses.tsv.gz"')
+s=s.replace('    addr = line.split("\\t", 1)[0].strip()', '    addr = line.replace(",", "\\t", 1).split("\\t", 1)[0].strip()')
+open(p,'w',encoding='utf-8').write(s)
+p='gpu/coldcard_hunt.py'; s=open(p,encoding='utf-8').read()
+s=s.replace('    ap.add_argument("--limit", type=int, default=0,', '    ap.add_argument("--reachable", action="store_true", help="reachable pads only (4456448)")\n    ap.add_argument("--limit", type=int, default=0,')
+s=s.replace('    args = ap.parse_args()\n', '    args = ap.parse_args()\n    global FULL_PADS\n    if args.reachable:\n        FULL_PADS = 4456448\n')
+open(p,'w',encoding='utf-8').write(s)

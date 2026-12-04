@@ -1,0 +1,6 @@
+numpy
+coincurve
+mpmath
+# GPU scanner (coldcard_hunt.py) additionally needs:
+# cupy-cuda12x
+# nvidia-cuda-nvrtc-cu12
